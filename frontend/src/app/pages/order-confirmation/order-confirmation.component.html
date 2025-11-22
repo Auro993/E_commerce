@@ -1,0 +1,7 @@
+<div *ngIf="order" class="card p-3">
+  <h4>Order Confirmed</h4>
+  <p>Order ID: {{order.id}}</p>
+  <p>Total: ₹ {{order.total}}</p>
+  <p>Expected delivery: {{order.expectedDelivery || '3-7 business days'}}</p>
+  <a routerLink="/shop" class="btn btn-primary">Continue Shopping</a>
+</div>

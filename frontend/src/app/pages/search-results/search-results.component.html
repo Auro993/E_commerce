@@ -1,0 +1,16 @@
+<div>
+  <h4>Search results for "{{q}}"</h4>
+  <div class="row">
+    <div *ngFor="let p of results" class="col-md-3 mb-3">
+      <div class="card h-100">
+        <img [src]="p.images?.[0] || 'assets/no-image.png'" class="card-img-top" />
+        <div class="card-body">
+          <h5>{{p.name}}</h5>
+          <p>₹ {{p.price}}</p>
+          <a [routerLink]="['/product', p.id]" class="btn btn-sm btn-outline-primary">View</a>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div *ngIf="!results.length">No results found.</div>
+</div>

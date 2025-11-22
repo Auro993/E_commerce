@@ -1,0 +1,14 @@
+<div class="row">
+  <div *ngFor="let p of products" class="col-md-3 mb-4">
+    <div class="card h-100">
+      <img [src]="p.images?.[0] || 'assets/no-image.png'" class="card-img-top" />
+      <div class="card-body">
+        <h5>{{p.name}}</h5>
+        <p class="text-truncate">{{p.description}}</p>
+        <p class="fw-bold">₹ {{p.price}}</p>
+        <a [routerLink]="['/product', p.id]" class="btn btn-sm btn-outline-primary">View</a>
+        <button class="btn btn-sm btn-success float-end" (click)="addToCart(p)">Add</button>
+      </div>
+    </div>
+  </div>
+</div>

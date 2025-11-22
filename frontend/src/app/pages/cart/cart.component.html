@@ -1,0 +1,27 @@
+<div class="table-responsive" *ngIf="items.length; else empty">
+  <table class="table">
+    <thead><tr><th>Product</th><th>Price</th><th>Qty</th><th>Total</th><th></th></tr></thead>
+    <tbody>
+      <tr *ngFor="let it of items">
+        <td>
+          <img [src]="it.product.images?.[0] || 'assets/no-image.png'" width="60" />
+          {{it.product.name}}
+        </td>
+        <td>₹ {{it.product.price}}</td>
+        <td><input type="number" class="form-control w-50" [value]="it.quantity" (change)="update(it, $event.target.value)" /></td>
+        <td>₹ {{it.product.price * it.quantity}}</td>
+        <td><button class="btn btn-sm btn-danger" (click)="remove(it)">Remove</button></td>
+      </tr>
+    </tbody>
+  </table>
+  <div class="text-end">
+    <h5>Subtotal: ₹ {{subtotal}}</h5>
+    <button class="btn btn-primary" (click)="checkout()">Proceed to Checkout</button>
+  </div>
+</div>
+<ng-template #empty>
+  <div class="text-center">
+    <p>Your cart is empty.</p>
+    <a routerLink="/shop" class="btn btn-outline-primary">Shop Now</a>
+  </div>
+</ng-template>

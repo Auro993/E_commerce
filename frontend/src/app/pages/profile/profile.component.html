@@ -1,0 +1,13 @@
+<div *ngIf="user">
+  <h3>Welcome, {{user.name}}</h3>
+  <p>Email: {{user.email}}</p>
+  <h5>Your Orders</h5>
+  <ul class="list-group">
+    <li *ngFor="let o of orders" class="list-group-item">
+      Order #{{o.id}} - {{o.status}} - ₹ {{o.total}}
+    </li>
+  </ul>
+</div>
+<div *ngIf="!user" class="text-center">
+  <p>Please <a routerLink="/auth/login">login</a> to view profile.</p>
+</div>

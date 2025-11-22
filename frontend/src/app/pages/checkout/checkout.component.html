@@ -1,0 +1,28 @@
+<div class="row">
+  <div class="col-md-6">
+    <h4>Delivery Address</h4>
+    <div class="mb-2"><input class="form-control" [(ngModel)]="address.fullName" placeholder="Full name"></div>
+    <div class="mb-2"><input class="form-control" [(ngModel)]="address.address" placeholder="Address"></div>
+    <div class="mb-2"><input class="form-control" [(ngModel)]="address.city" placeholder="City"></div>
+    <div class="mb-2"><input class="form-control" [(ngModel)]="address.postalCode" placeholder="Postal code"></div>
+    <div class="mb-2"><input class="form-control" [(ngModel)]="address.country" placeholder="Country"></div>
+    <div class="mb-2"><input class="form-control" [(ngModel)]="address.phone" placeholder="Phone"></div>
+    <h5>Payment</h5>
+    <select class="form-select mb-3" [(ngModel)]="paymentMethod">
+      <option value="COD">Cash on Delivery</option>
+      <option value="ONLINE">Online Payment</option>
+    </select>
+    <button class="btn btn-success" (click)="placeOrder()">Place Order</button>
+  </div>
+  <div class="col-md-6">
+    <h4>Order Summary</h4>
+    <ul class="list-group">
+      <li *ngFor="let it of items" class="list-group-item d-flex justify-content-between align-items-center">
+        {{it.product.name}} x {{it.quantity}} <span>₹ {{it.product.price * it.quantity}}</span>
+      </li>
+    </ul>
+    <div class="mt-3 text-end">
+      <h5>Total: ₹ {{items.reduce((s:any,i:any)=>s + i.product.price * i.quantity, 0)}}</h5>
+    </div>
+  </div>
+</div>

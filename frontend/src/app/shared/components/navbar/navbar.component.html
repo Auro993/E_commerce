@@ -1,0 +1,23 @@
+<nav class="navbar navbar-expand-lg navbar-light bg-light fixed-top">
+  <div class="container">
+    <a class="navbar-brand" routerLink="/">Ecommerce</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navmenu">
+      <ul class="navbar-nav me-auto">
+        <li class="nav-item"><a class="nav-link" routerLink="/">Home</a></li>
+        <li class="nav-item"><a class="nav-link" routerLink="/shop">Shop</a></li>
+      </ul>
+      <form class="d-flex" (ngSubmit)="onSearch()">
+        <input class="form-control me-2" placeholder="Search products..." [(ngModel)]="query" name="q">
+        <button class="btn btn-outline-success">Search</button>
+      </form>
+      <ul class="navbar-nav ms-3">
+        <li class="nav-item"><a class="nav-link" routerLink="/cart">Cart ({{cartCount}})</a></li>
+        <li *ngIf="!user" class="nav-item"><a class="nav-link" routerLink="/auth/login">Login</a></li>
+        <li *ngIf="user" class="nav-item"><a class="nav-link" routerLink="/profile">Profile</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
